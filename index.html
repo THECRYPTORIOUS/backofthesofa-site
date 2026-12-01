@@ -663,7 +663,9 @@ const K = {
   casseroleOven:1.94, casseroleSlow:0.80,  // kWh per casserole (The Sun, via The Week)
   heaterKW:2.0, throwKW:0.1, coldEvenings:150,
   showerKW:9.0,
-  typicalBill:1723                   // Ofgem typical yearly dual fuel bill, Oct-Dec 2026
+  typicalBill:1723,                  // Ofgem typical yearly dual fuel bill, Oct-Dec 2026
+  oilTypical:1000                    // assumption if they don't know their oil spend: about 1,050 litres at 95p (Which?, Sutherland Tables, Sept 2026),
+                                     // roughly the heat of Ofgem's typical 11,500 kWh gas home
 };
 /* Which? cheapest supermarket, same basket at each. Update monthly: [no card, with free loyalty card] */
 const SHOPS = {month:'October 2026', items:62, p:{aldi:[111.66, 111.66, 'Aldi'], lidl:[112.33, 112.07, 'Lidl'], tesco:[125.09, 122.26, 'Tesco'], asda:[125.26, 125.26, 'Asda'], sainsburys:[130.79, 125.93, "Sainsbury's"], morrisons:[130.05, 128.96, 'Morrisons'], ocado:[135.47, 135.47, 'Ocado'], waitrose:[142.39, 142.39, 'Waitrose']}};
@@ -680,7 +682,7 @@ const EXAMPLE = {
   income:3200, housing:950, ctax:160, energy:150, food:120, phones:45, phoneCount:2, phoneContract:'out', broadband:35, subs:30, childcare:0, transport:150, other:200,
   loads:5, loadSize:'big', dryMain:'tumble', dryerType:'condenser', washTemp:40,
   oven:'electric', ovenMeals:4, hasAirFryer:'no', hasSlow:'no', reheats:2,
-  heatType:'combi', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'electric', showersDay:4,
+  heatType:'combi', oilSpend:0, oilClub:'no', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'electric', showersDay:4,
   bulbs:4, standby:'yes', elec:CONFIG.ELEC,
   adults:'partner', married:'yes', lowEarner:'no', childBen:'yes', bbContract:'out', subsCount:2, insurance:'yes', shop:'tesco', loyalty:'no', brands:'mix'
 };
@@ -693,7 +695,7 @@ const START = {
   income:0, housing:0, ctax:0, energy:0, food:0, phones:0, phoneCount:2, phoneContract:'unsure', phoneNet:'other', phoneData:'unsure', bbProvider:'other', broadband:0, subs:0, childcare:0, transport:0, other:0,
   loads:0, loadSize:'big', dryMain:'none', dryerType:'condenser', washTemp:40,
   oven:'none', ovenMeals:0, hasAirFryer:'no', hasSlow:'no', reheats:2,
-  heatType:'none', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'none', showersDay:0,
+  heatType:'none', oilSpend:0, oilClub:'no', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'none', showersDay:0,
   bulbs:0, standby:'no', elec:CONFIG.ELEC,
   adults:'partner', married:'no', lowEarner:'no', childBen:'yes', bbContract:'in', subsCount:0, insurance:'na', shop:'', loyalty:'yes', brands:'own', bonusChosen:''
 };
@@ -821,7 +823,14 @@ function compute(a){
   }
 
   /* heating and hot water */
-  const gasHeat = a.heatType === 'combi' || a.heatType === 'system';
+  const gasHeat = a.heatType === 'combi' || a.heatType === 'system', oilHeat = a.heatType === 'oil';
+  const oilYear = +a.oilSpend > 0 ? +a.oilSpend : K.oilTypical, oilNote = +a.oilSpend > 0 ? '' : `, assuming ${gbp(K.oilTypical)} a year on oil`;
+  if (oilHeat && a.thermo >= 21) {
+    free.push({id:'thermo', t:'Turn the thermostat down 1°C', d:"If it's set to 21°C or more. It cuts the oil you burn by about a tenth. Keep rooms at 18°C or above, especially with a baby or anyone unwell at home.", s:0.10 * oilYear, src:'Energy Saving Trust: about 10% of your heating' + oilNote});
+  }
+  if (oilHeat && a.oilClub !== 'yes') {
+    free.push({id:'oilclub', t:'Order your oil through an oil club', d:"Neighbours order together, so suppliers give a better price. They're usually free to join: search for one near you or ask your council. And order before you run low, because urgent deliveries cost more.", s:0.10 * oilYear, upTo:true, src:'Citizens Advice: up to 10% off' + oilNote});
+  }
   if (gasHeat && a.thermo >= 21) {
     free.push({id:'thermo', t:'Turn the thermostat down 1°C', d:"If it's set to 21°C or more. Keep rooms at 18°C or above, especially with a baby or anyone unwell at home.", s:105 * scale, src:'Energy Saving Trust, scaled to your bill'});
   }
@@ -938,6 +947,12 @@ function compute(a){
   } else {
     owed.push({t:'Help with energy bills', s:0, st:'Check', d:"Your government is getting funding to match England's £100 payment. Watch your council's website for details."});
   }
+  if (a.heatType === 'oil') {
+    if (ni) owed.push({t:'£100 heating oil card', s:a.uc === 'yes' ? 100 : 0, st:a.uc === 'yes' ? 'Likely' : 'Check', d:"For homes heated by oil where someone gets an income-related or disability benefit, or on a low income. You have to apply, it isn't automatic. Applications close on 31 March 2027.", link:'https://www.nidirect.gov.uk/oil-support-scheme'});
+    else if (sco) owed.push({t:'Emergency Heating Oil Scheme', s:0, st:'Check', d:"Scotland's help for households struggling to pay for heating oil, open over the winter. For people on means-tested benefits or in financial hardship. The money goes straight to your supplier.", link:'https://homeheatingadvice.scot'});
+    else if (wal) owed.push({t:'Help with heating oil', s:0, st:'Check', d:"If you're in severe hardship, the Discretionary Assistance Fund can pay up to £750 towards heating oil, up to twice a year. Apply through your council, housing association or Citizens Advice.", link:'https://www.gov.wales/discretionary-assistance-fund-daf'});
+    else owed.push({t:'Help with heating oil', s:0, st:'Check', d:"Councils have extra money until 31 March 2027 for households struggling to pay for heating oil, through their Crisis and Resilience Fund. Each council sets its own rules, so ask yours."});
+  }
   if (a.uc === 'yes') {
     owed.push({t:'£150 Warm Home Discount', s:150, st:'Likely', d:'Taken off your electricity bill this winter. Look out for a letter. If it asks you to call, do it by 26 February 2027.', link:'https://www.gov.uk/the-warm-home-discount-scheme'});
     const hsPreg = a.expecting === 'yes', hsU1 = a.kids > 0 && a.youngest === 'u1', hs13 = a.kids > 0 && a.youngest === '1to3';
@@ -988,7 +1003,7 @@ const ROOMS = [
   {id:'family', name:'Front door', items:[]},
   {id:'utility', name:'Utility', items:['line','airer','dehum','heatpump','30','rads']},
   {id:'kitchen', name:'Kitchen', items:['micro','airfryer','slow','useaf']},
-  {id:'living', name:'Lounge', items:['thermo','flow','hotwater','draught','throw','standby']},
+  {id:'living', name:'Lounge', items:['thermo','flow','hotwater','oilclub','draught','throw','standby']},
   {id:'bath', name:'Bathroom', items:['shower']},
   {id:'bed', name:'Bedrooms', items:['led']},
   {id:'bills', name:'Bills', items:['sim','bb','social']},
@@ -1024,7 +1039,9 @@ const QS = [
   {r:'utility', k:'dryerType', when:() => A.dryMain === 'tumble', q:'What kind of tumble dryer?', h:'A vented one has a hose out of a window or wall. A heat pump one usually says so on the front.', o:[['vented','Vented'],['condenser','Condenser'],['heatpump','Heat pump'],['unsure','Not sure']]},
   {r:'kitchen', k:'oven', q:'What kind of oven do you have?', o:[['electric','Electric'],['gas','Gas'],['none','No oven']]},
   {r:'kitchen', k:'ovenMeals', when:() => A.oven !== 'none', q:'How many evening meals go in the oven?', o:[[2,'1 or 2 a week'],[4,'3 or 4 a week'],[6,'5 or 6 a week'],[7,'Every night']]},
-  {r:'living', k:'heatType', q:'How is your home heated?', o:[['combi','Gas combi boiler','No hot water tank'],['system','Gas boiler with a tank'],['electric','Electric heaters'],['unsure','Not sure']]},
+  {r:'living', k:'heatType', q:'How is your home heated?', o:[['combi','Gas combi boiler','No hot water tank'],['system','Gas boiler with a tank'],['oil','Oil boiler','Oil tank outside'],['electric','Electric heaters'],['unsure','Not sure']]},
+  {r:'living', k:'oilSpend', when:() => A.heatType === 'oil', q:'Roughly what do you spend on heating oil a year?', o:[[700,'Under £1,000'],[1500,'£1,000 to £2,000'],[2500,'Over £2,000'],[0,'Not sure']]},
+  {r:'living', k:'oilClub', when:() => A.heatType === 'oil', q:'Do you buy it through an oil club?', h:'A group of neighbours who order together for a better price.', o:[['no','No'],['yes','Yes, we already do']]},
   {r:'living', k:'heaterHours', q:'Do you use a plug-in heater in the evenings?', o:[[0,'Never'],[1,'Sometimes','About an hour'],[3,'Most evenings','A few hours']]},
   {r:'living', k:'standby', q:'Do the TV, consoles or chargers stay on standby?', o:[['yes','Yes'],['no','No, we switch them off']]},
   {r:'bath', k:'shower', q:'What kind of shower do you have?', o:[['electric','Electric shower','A box on the wall'],['mixer','Runs off the boiler'],['none','Baths only']]},
@@ -1356,6 +1373,7 @@ function renderResults(){
         <li>Drying costs: Which? tests, October 2026, at 26.32p per kWh. Three big loads a week cost about £135 (vented), £123 (condenser), £51 (heat pump) and £143 (heated airer); small loads on a heated airer about £55. Dehumidifier: Which? Best Buy average 6p an hour, assumed 6 hours a load. A dryer on a small load assumed to use three quarters of the energy.</li>
         <li>Thermostat 1°C (£105), wash at 30°C (£14), standby (up to £55), draught-proofing (£45), LEDs (£4 to £13 a bulb): Energy Saving Trust. Heating figures are scaled to your energy bill.</li>
         <li>Boiler flow temperature (£57) and hot water at 42°C (£26): Nesta.</li>
+        <li>Heating oil: turning the thermostat down 1°C saves about 10% (Energy Saving Trust, via Which?). Oil clubs: up to 10% off (Citizens Advice). If you're not sure what you spend, we assume £1,000 a year, about 1,050 litres at the September 2026 average of 95p a litre (Sutherland Tables, via Which?).</li>
         <li>Cooking: oven about 1 kWh a meal, air fryer 0.5, microwave 0.1 (estimates). Stew: 1.94 kWh in the oven, 0.8 in a slow cooker.</li>
         <li>Heater 2kW and heated throw 100W, on 150 cold evenings. Electric shower 9kW.</li>
         <li>£100 Household Energy Payment: Autumn Budget 2026. Warm Home Discount £150, Healthy Start £4.65 and £9.30 a week from April 2026, free school meals for Universal Credit households from September 2026, Tax-Free Childcare: GOV.UK and NHS.</li>
