@@ -344,6 +344,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .win .amt small{display:block;font:600 11.5px var(--body);color:var(--ink-2)}
 .win p{grid-column:1 / -1;font-size:14px;color:var(--ink-2)}
 .win a{grid-column:1 / -1;color:var(--lilac-ink);font-weight:700;font-size:14px}
+.done-btn{grid-column:1 / -1;justify-self:start;display:inline-block;margin-top:8px;background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font:600 13.5px var(--body);color:var(--ink-2);cursor:pointer}
+.done-btn:hover{border-color:var(--ink-2)}
+.donehint{margin-top:12px;text-align:center}
+.donehint .backlink{font-size:13.5px;padding:0 0 0 4px;text-decoration:underline}
 .budget{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
 .budget .big{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
 .budget .lab{font-size:12.5px;color:var(--ink-2);margin-top:4px}
@@ -537,7 +541,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px
 .mealsbanner[href*="high-protein"],.plancard[href*="high-protein"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Crect%20x%3D%223%22%20y%3D%2220%22%20width%3D%226%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%231F2B4D%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2220%22%20width%3D%226%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%231F2B4D%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%223%22%20fill%3D%22%23EF7159%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2212%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%223%22%20fill%3D%22%23EF7159%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2221%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 .mealsbanner[href="/"],.plancard[href="/"],.mealsbanner[href="index.html"],.plancard[href="index.html"],.mealsbanner[href="/index.html"],.plancard[href="/index.html"],.mealsbanner[href^="/?"],.plancard[href^="/?"],.mealsbanner[href^="index.html?"],.plancard[href^="index.html?"],.mealsbanner[href^="/#"],.plancard[href^="/#"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M24%206%204%2022h6v20h28V22h6z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%206%204%2022h40z%22%20fill%3D%22%23EF7159%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2228%22%20width%3D%2210%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%23FFD45E%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%229%22%20width%3D%225%22%20height%3D%229%22%20fill%3D%22%23D9573F%22%20stroke%3D%22%231F2B4D%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 </style>
-<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://backofthesofa.uk/#org","name":"Back of the Sofa","url":"https://backofthesofa.uk/","email":"hello.backofthesofa@outlook.com","logo":"https://backofthesofa.uk/icon-512.png","description":"A free UK money-saving site for families: a money finder, a meal planner with supermarket-priced shopping lists, budget meal plans, SIM deals and cooking costs.","sameAs":["https://www.instagram.com/back_of_the_sofa/","https://www.tiktok.com/@back_of_the_sofa","https://pin.it/6UlFLFscU"]},{"@type":"WebSite","@id":"https://backofthesofa.uk/#website","name":"Back of the Sofa","url":"https://backofthesofa.uk/","inLanguage":"en-GB","publisher":{"@id":"https://backofthesofa.uk/#org"}},{"@type":"WebPage","@id":"https://backofthesofa.uk/#page","url":"https://backofthesofa.uk/","name":"Free money check: cut your household bills and find help you're owed | Back of the Sofa","description":"Free UK money check. Answer quick questions about your home and see how to cut your energy, phone and food bills, and what help you might be owed. No sign-up.","inLanguage":"en-GB","isPartOf":{"@id":"https://backofthesofa.uk/#website"},"publisher":{"@id":"https://backofthesofa.uk/#org"},"isAccessibleForFree":true,"dateModified":"2026-12-06","mainEntity":{"@id":"https://backofthesofa.uk/#app"}},{"@type":"WebApplication","@id":"https://backofthesofa.uk/#app","name":"Back of the Sofa money finder","url":"https://backofthesofa.uk/","description":"Free UK money check. Answer quick questions about your home and see how to cut your energy, phone and food bills, and what help you might be owed. No sign-up.","applicationCategory":"FinanceApplication","operatingSystem":"Any (works in a phone or computer browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@id":"https://backofthesofa.uk/#org"}},{"@type":"FAQPage","@id":"https://backofthesofa.uk/#faq","url":"https://backofthesofa.uk/","isPartOf":{"@id":"https://backofthesofa.uk/#page"},"mainEntity":[{"@type":"Question","name":"Who's the example family?","acceptedAnswer":{"@type":"Answer","text":"Two adults and two children (the youngest is at primary school), both parents working. They tumble dry 5 loads a week in a condenser dryer, cook 4 dinners a week in an electric oven, have an electric shower, two phones on EE past their contract at £55 a month, BT broadband past its contract, and a £125 weekly shop at Tesco without a Clubcard. The free changes, money-saving buys, bills and food shop add up to £1,799 a year. That's before any money they might be owed. Your total depends on your answers."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There's no sign-up, no email and nothing to pay. If you buy something through one of our Amazon links, Amazon may pay us a small commission. It never costs you more, and it never changes what we suggest. That's why we'll tell you when something isn't worth buying."}},{"@type":"Question","name":"What happens to my answers?","acceptedAnswer":{"@type":"Answer","text":"They stay on your phone. We never see them, and there's no account to make. To see how many people visit, we count page views with Cloudflare Web Analytics. It uses no cookies and doesn't identify you."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Which? appliance tests, the Energy Saving Trust, Nesta, Ofgem's price cap and GOV.UK. Every figure is listed under \"How we worked it out\" in your results."}},{"@type":"Question","name":"Why do you tell me not to buy things?","acceptedAnswer":{"@type":"Answer","text":"Because a gadget that costs more to run than what you've got isn't a saving. On big loads, a heated airer can cost more than a tumble dryer, so we say so."}}]}]}</script>
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://backofthesofa.uk/#org","name":"Back of the Sofa","url":"https://backofthesofa.uk/","email":"hello.backofthesofa@outlook.com","logo":"https://backofthesofa.uk/icon-512.png","description":"A free UK money-saving site for families: a money finder, a meal planner with supermarket-priced shopping lists, budget meal plans, SIM deals and cooking costs.","sameAs":["https://www.instagram.com/back_of_the_sofa/","https://www.tiktok.com/@back_of_the_sofa","https://pin.it/6UlFLFscU"]},{"@type":"WebSite","@id":"https://backofthesofa.uk/#website","name":"Back of the Sofa","url":"https://backofthesofa.uk/","inLanguage":"en-GB","publisher":{"@id":"https://backofthesofa.uk/#org"}},{"@type":"WebPage","@id":"https://backofthesofa.uk/#page","url":"https://backofthesofa.uk/","name":"Free money check: cut your household bills and find help you're owed | Back of the Sofa","description":"Free UK money check. Answer quick questions about your home and see how to cut your energy, phone and food bills, and what help you might be owed. No sign-up.","inLanguage":"en-GB","isPartOf":{"@id":"https://backofthesofa.uk/#website"},"publisher":{"@id":"https://backofthesofa.uk/#org"},"isAccessibleForFree":true,"dateModified":"2026-12-08","mainEntity":{"@id":"https://backofthesofa.uk/#app"}},{"@type":"WebApplication","@id":"https://backofthesofa.uk/#app","name":"Back of the Sofa money finder","url":"https://backofthesofa.uk/","description":"Free UK money check. Answer quick questions about your home and see how to cut your energy, phone and food bills, and what help you might be owed. No sign-up.","applicationCategory":"FinanceApplication","operatingSystem":"Any (works in a phone or computer browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@id":"https://backofthesofa.uk/#org"}},{"@type":"FAQPage","@id":"https://backofthesofa.uk/#faq","url":"https://backofthesofa.uk/","isPartOf":{"@id":"https://backofthesofa.uk/#page"},"mainEntity":[{"@type":"Question","name":"Who's the example family?","acceptedAnswer":{"@type":"Answer","text":"Two adults and two children (the youngest is at primary school), both parents working. They tumble dry 5 loads a week in a condenser dryer, cook 4 dinners a week in an electric oven, have an electric shower, two phones on EE past their contract at £55 a month, BT broadband past its contract, and a £125 weekly shop at Tesco without a Clubcard. The free changes, money-saving buys, bills and food shop add up to £1,789 a year. That's before any money they might be owed. Your total depends on your answers."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There's no sign-up, no email and nothing to pay. If you buy something through one of our Amazon links, Amazon may pay us a small commission. It never costs you more, and it never changes what we suggest. That's why we'll tell you when something isn't worth buying."}},{"@type":"Question","name":"What happens to my answers?","acceptedAnswer":{"@type":"Answer","text":"They stay on your phone. We never see them, and there's no account to make. To see how many people visit, we count page views with Cloudflare Web Analytics. It uses no cookies and doesn't identify you."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Which? appliance tests, the Energy Saving Trust, Nesta, Ofgem's price cap and GOV.UK. Every figure is listed under \"How we worked it out\" in your results."}},{"@type":"Question","name":"Why do you tell me not to buy things?","acceptedAnswer":{"@type":"Answer","text":"Because a gadget that costs more to run than what you've got isn't a saving. On big loads, a heated airer can cost more than a tumble dryer, so we say so."}}]}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -580,14 +584,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px
       <path d="M-40 -2c10-20 26-36 46-44M20 -60c10 10 22 16 34 16" fill="none" stroke="#C79A36" stroke-width="4" stroke-linecap="round"/>
       <path d="M-56 2c-8 12-10 24-4 36" fill="none" stroke="#1F2B4D" stroke-width="11" stroke-linecap="round"/><path d="M-56 2c-8 12-10 24-4 36" fill="none" stroke="#E6BE5A" stroke-width="5" stroke-linecap="round"/>
       <path d="M56 -2c8 12 10 26 4 38" fill="none" stroke="#1F2B4D" stroke-width="11" stroke-linecap="round"/><path d="M56 -2c8 12 10 26 4 38" fill="none" stroke="#E6BE5A" stroke-width="5" stroke-linecap="round"/>
-      <rect x="-6" y="-66" width="34" height="14" rx="7" fill="#EF7159" stroke="#1F2B4D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 11 -59)"/></g></g></g></svg></span><span class="k">OUR EXAMPLE FAMILY FOUND</span><b class="exTotal">£1,799 a year</b><span>in about 5 minutes. See how &rarr;</span></a>
+      <rect x="-6" y="-66" width="34" height="14" rx="7" fill="#EF7159" stroke="#1F2B4D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 11 -59)"/></g></g></g></svg></span><span class="k">OUR EXAMPLE FAMILY FOUND</span><b class="exTotal">£1,789 a year</b><span>in about 5 minutes. See how &rarr;</span></a>
     <button class="btn coral cta" data-act="totool">Start my free check <span aria-hidden="true">&darr;</span></button>
     <section class="pft" id="pays-for-itself" aria-label="Buys that pay for themselves">
     <h2>Buys that pay for themselves 💷</h2><p class="sub">Cheap things that earn their money back fast.</p>
     <article class="pft-card"><div class="pft-ic" aria-hidden="true">💡</div><h3>LED bulbs</h3><p class="sv">Swap 4 old bulbs: about £32 a year back</p>
       <div class="pft-pay">Pays for itself in <b>about 4 months</b></div>
       <a class="pft-btn" href="https://www.amazon.co.uk/s?k=LED%20bulbs%20pack&amp;tag=backofthesofa-21" target="_blank" rel="sponsored noopener">See it on Amazon <span aria-hidden="true">&nearr;</span></a></article>
-    <article class="pft-card"><div class="pft-ic" aria-hidden="true">🚪</div><h3>Draught-proofing kit</h3><p class="sv">Stop draughts round doors: about £45 a year back</p>
+    <article class="pft-card"><div class="pft-ic" aria-hidden="true">🚪</div><h3>Draught-proofing kit</h3><p class="sv">A £20 stick-on kit for doors and windows: about £45 a year back</p>
       <div class="pft-pay">Pays for itself in <b>about 5 months</b></div>
       <a class="pft-btn" href="https://www.amazon.co.uk/s?k=draught%20excluder%20door%20seal%20kit&amp;tag=backofthesofa-21" target="_blank" rel="sponsored noopener">See it on Amazon <span aria-hidden="true">&nearr;</span></a></article>
     <article class="pft-card"><div class="pft-ic" aria-hidden="true">🔥</div><h3>Hot water tank jacket</h3><p class="sv">If you have a hot water tank: about £45 a year back</p>
@@ -616,7 +620,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px
 
   <section class="faq stack" aria-label="Common questions">
     <h2>Common questions</h2>
-    <details id="example"><summary>Who's the example family?</summary><p class="ans">Two adults and two children (the youngest is at primary school), both parents working. They tumble dry 5 loads a week in a condenser dryer, cook 4 dinners a week in an electric oven, have an electric shower, two phones on EE past their contract at £55 a month, BT broadband past its contract, and a £125 weekly shop at Tesco without a Clubcard. The free changes, money-saving buys, bills and food shop add up to <b class="exTotal">£1,799 a year</b>. That's before any money they might be owed. Your total depends on your answers.</p></details>
+    <details id="example"><summary>Who's the example family?</summary><p class="ans">Two adults and two children (the youngest is at primary school), both parents working. They tumble dry 5 loads a week in a condenser dryer, cook 4 dinners a week in an electric oven, have an electric shower, two phones on EE past their contract at £55 a month, BT broadband past its contract, and a £125 weekly shop at Tesco without a Clubcard. The free changes, money-saving buys, bills and food shop add up to <b class="exTotal">£1,789 a year</b>. That's before any money they might be owed. Your total depends on your answers.</p></details>
     <details><summary>Is it really free?</summary><p class="ans">Yes. There's no sign-up, no email and nothing to pay. If you buy something through one of our Amazon links, Amazon may pay us a small commission. It never costs you more, and it never changes what we suggest. That's why we'll tell you when something isn't worth buying.</p></details>
     <details><summary>What happens to my answers?</summary><p class="ans">They stay on your phone. We never see them, and there's no account to make. To see how many people visit, we count page views with Cloudflare Web Analytics. It uses no cookies and doesn't identify you.</p></details>
     <details><summary>Where do the numbers come from?</summary><p class="ans">Which? appliance tests, the Energy Saving Trust, Nesta, Ofgem's price cap and GOV.UK. Every figure is listed under "How we worked it out" in your results.</p></details>
@@ -719,20 +723,20 @@ const EXAMPLE = {
   oven:'electric', ovenMeals:4, hasAirFryer:'no', hasSlow:'no', reheats:2,
   heatType:'combi', oilSpend:0, oilClub:'no', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'electric', showersDay:4,
   bulbs:4, standby:'yes', elec:CONFIG.ELEC,
-  adults:'partner', married:'yes', lowEarner:'no', childBen:'yes', bbContract:'out', subsCount:2, insurance:'yes', shop:'tesco', loyalty:'no', brands:'mix'
+  adults:'partner', married:'yes', lowEarner:'no', childBen:'yes', bbContract:'out', subsCount:2, insurance:'yes', shop:'tesco', loyalty:'no', brands:'mix', lineSpace:'yes', aldiNear:'yes'
 };
 /* the worked example on the front page: 2 adults, 2 children */
 const EXFAM_ANS = {kids:2, youngest:'4to11', adults:'partner', married:'yes', lowEarner:'yes', work:'two', uc:'no', childcare:200, childBen:'unsure',
   loads:5, dryMain:'tumble', dryerType:'condenser', oven:'electric', ovenMeals:4, heatType:'combi', heaterHours:0, standby:'yes', shower:'electric', showersDay:4, bulbs:4,
-  phones:55, phoneCount:2, phoneContract:'out', phoneNet:'ee', phoneData:'mid', broadband:32, bbProvider:'bt', bbContract:'out', subsCount:2, subs:20, insurance:'yes', food:125, shop:'tesco', loyalty:'no', brands:'mix'};
+  phones:55, phoneCount:2, phoneContract:'out', phoneNet:'ee', phoneData:'mid', broadband:32, bbProvider:'bt', bbContract:'out', subsCount:2, subs:20, insurance:'yes', food:125, shop:'tesco', loyalty:'no', brands:'mix', thermo:21, flow:'unsure', draughts:'yes', lineSpace:'yes', aldiNear:'yes'};
 const START = {
   nation:'england', band:'unsure', kids:0, expecting:'no', youngest:'4to11', uc:'skip', work:'two',
   income:0, housing:0, ctax:0, energy:0, food:0, phones:0, phoneCount:2, phoneContract:'unsure', phoneNet:'other', phoneData:'unsure', bbProvider:'other', broadband:0, subs:0, childcare:0, transport:0, other:0,
   loads:0, loadSize:'big', dryMain:'none', dryerType:'condenser', washTemp:40,
   oven:'none', ovenMeals:0, hasAirFryer:'no', hasSlow:'no', reheats:2,
-  heatType:'none', oilSpend:0, oilClub:'no', thermo:21, flow:'unsure', draughts:'yes', heaterHours:0, shower:'none', showersDay:0,
+  heatType:'none', oilSpend:0, oilClub:'no', thermo:0, flow:'', draughts:'', heaterHours:0, shower:'none', showersDay:0,
   bulbs:0, standby:'no', elec:CONFIG.ELEC,
-  adults:'partner', married:'no', lowEarner:'no', childBen:'yes', bbContract:'in', subsCount:0, insurance:'na', shop:'', loyalty:'yes', brands:'own', bonusChosen:''
+  adults:'partner', married:'no', lowEarner:'no', childBen:'yes', bbContract:'in', subsCount:0, insurance:'na', shop:'', loyalty:'yes', brands:'own', bonusChosen:'', lineSpace:'', aldiNear:'', done:[]
 };
 
 
@@ -802,7 +806,7 @@ function compute(a){
   if (a.loads > 0 && a.dryMain === 'tumble') {
     const t = a.dryerType === 'unsure' ? 'condenser' : a.dryerType;
     const cur = dryerKwh(t) * r;                       // £ per load now
-    if (t !== 'heatpump') {
+    if (t !== 'heatpump' && (a.lineSpace === 'yes' || a.lineSpace === 'could')) {
       free.push({id:'line', t:'Use the washing line on dry days', d:'If a third of your loads go outside instead of the dryer.', s:cur * loadsYr / 3, src:'Your loads × Which? dryer costs'});
     }
     const ap = airerKwh * r;
@@ -869,13 +873,13 @@ function compute(a){
   if (gasHeat && a.thermo >= 21) {
     free.push({id:'thermo', t:'Turn the thermostat down 1°C', d:"If it's set to 21°C or more. Keep rooms at 18°C or above, especially with a baby or anyone unwell at home.", s:105 * scale, src:'Energy Saving Trust, scaled to your bill'});
   }
-  if (a.heatType === 'combi' && a.flow !== 'done') {
+  if (a.heatType === 'combi' && (a.flow === 'no' || a.flow === 'unsure')) {
     free.push({id:'flow', t:'Turn your boiler flow temperature to 60°C', d:"If you haven't already. It's a setting on the boiler itself, not the thermostat, and Nesta has a free step-by-step guide for your boiler.", s:57 * scale, link:'https://www.nesta.org.uk/project/optimising-boilers-reduce-household-emissions/how-to-optimise-your-boiler/', src:'Nesta, scaled to your bill'});
     free.push({id:'hotwater', t:'Set the hot water dial to about 42°C', d:'Still hot enough for baths and washing up. The second dial on most combi boilers.', s:26 * scale, src:'Nesta, scaled to your bill'});
   }
   if (a.draughts === 'yes' && a.heatType !== 'none') {
     buys.push(mkBuy({id:'draught', t:'Draught-proof doors and windows', q:'draught excluder door seal kit', cost:PRICE.draught, s:45,
-      d:'If you can feel draughts. Brush strips, door snakes and letterbox covers stop warm air escaping.', q2:'Is draught-proofing worth it?'}));
+      d:'A cheap stick-on kit (about £20), not new doors or windows: brush strips, foam seals, a door snake and a letterbox cover stop warm air escaping.', q2:'Is draught-proofing worth it?'}));
   }
   const sdHeat = [
     {k:'heater', n:'2kW plug-in heater', v:K.heaterKW * r * 100},
@@ -895,7 +899,7 @@ function compute(a){
       d:'Each LED saves £4 to £13 a year depending on how long the light is on. We used £8.', q2:'Are LED bulbs worth it?'}));
   }
   if (a.standby === 'yes') {
-    free.push({id:'standby', t:'Switch things off at the wall', d:'TVs, consoles and chargers left on standby. Smart plugs can do it on a timer.', s:55, upTo:true, src:'Energy Saving Trust'});
+    free.push({id:'standby', t:'Switch things off at the wall', d:'TVs, consoles and chargers left on standby. Smart plugs can do it on a timer.', s:a.nation === 'ni' ? 55 : 45, upTo:true, src:'Energy Saving Trust'});
   }
 
   /* bills: the loft */
@@ -950,7 +954,7 @@ function compute(a){
   if (a.food > 0 && SHOP[a.shop]) {
     const [plain, member, name] = SHOP[a.shop], card = a.loyalty === 'yes' || member === plain;
     if (!card) food.push({id:'loyalty', t:`Use the ${name} app or card`, d:`Which? found ${name}'s member prices made the same basket about ${Math.max(1, Math.round((1 - member / plain) * 100))}% cheaper. It's free.`, s:a.food * (1 - member / plain) * 52});
-    if (member > SHOP.aldi[0] + 1) {
+    if (member > SHOP.aldi[0] + 1 && a.aldiNear === 'yes') {
       const full = a.food * (member - SHOP.aldi[0]) / plain * 52;   // on what you'd spend once you use member prices
       food.push({id:'shopswap', t:'Do half your big shop at Aldi or Lidl', d:`In ${SHOPS.month.split(' ')[0]} Which? found the same basket cost ${gbp(SHOP.aldi[0], 2)} at Aldi and ${gbp(member, 2)} at ${name}${member < plain ? ' with its card' : ''}. Moving all of it would save about ${gbp(full)} a year.`, s:full / 2});
     }
@@ -1010,6 +1014,10 @@ function compute(a){
   }
   owed.push({t:'Check everything else', s:0, st:'Free', d:"GOV.UK lists free, independent benefits calculators that take about 10 minutes. Around £24 billion of support goes unclaimed every year, and lots of working families qualify.", link:'https://www.gov.uk/benefits-calculators'});
 
+  /* things she already does come off the list */
+  const doneSet = new Set(a.done || []), hidden = [];
+  [free, buys, bills, food].forEach(arr => { for (let i = arr.length - 1; i >= 0; i--) if (doneSet.has(arr[i].id)) hidden.push(...arr.splice(i, 1)); });
+
   /* totals */
   free.sort((x, y) => y.s - x.s);
   food.sort((x, y) => y.s - x.s);
@@ -1023,7 +1031,7 @@ function compute(a){
   const owedTotal = owed.filter(o => !o.noTotal).reduce((t, x) => t + x.s, 0);
   const out = (+a.housing||0) + (+a.ctax||0) + (+a.energy||0) + (+a.food||0) * 52 / 12 + (+a.phones||0) + (+a.broadband||0) + (+a.subs||0) + (+a.childcare||0) + (+a.transport||0) + (+a.other||0);
   const left = (+a.income||0) - out;
-  return {free, buys, bills, food, owed, total, owedTotal, freeTotal, buyTotal, billTotal, foodTotal, left, out, sdDry, sdCook, sdHeat, scale};
+  return {free, buys, bills, food, owed, hidden, total, owedTotal, freeTotal, buyTotal, billTotal, foodTotal, left, out, sdDry, sdCook, sdHeat, scale};
 }
 function mkBuy(o){
   const pb = o.s > 0 ? o.cost / o.s * 12 : Infinity;
@@ -1058,6 +1066,7 @@ const QS = [
   {r:'food', k:'food', q:'How much is your weekly food shop?', o:[[50,'Under £60'],[80,'£60 to £100'],[125,'£100 to £150'],[175,'£150 to £200'],[225,'Over £200']]},
   {r:'food', k:'shop', q:'Where do you do most of it?', grid:true, o:[['aldi','Aldi'],['lidl','Lidl'],['tesco','Tesco'],['asda','Asda'],['sainsburys',"Sainsbury's"],['morrisons','Morrisons'],['ocado','Ocado'],['waitrose','Waitrose']]},
   {r:'food', k:'loyalty', when:() => ['tesco','sainsburys','morrisons','lidl'].includes(A.shop), q:'Do you use its app or loyalty card?', o:[['yes','Yes, every time'],['no','No']]},
+  {r:'food', k:'aldiNear', when:() => !!A.shop && !['aldi','lidl'].includes(A.shop), q:'Is there an Aldi or Lidl you can get to easily?', h:'Only if it\u2019s close or on your way, so the petrol doesn\u2019t eat the saving.', o:[['yes','Yes'],['no','No']]},
   {r:'food', k:'brands', q:'Mostly brands or own-label?', o:[['brands','Mostly big brands'],['mix','A mix'],['own','Mostly own-label']]},
   {r:'family', k:'kids', q:'How many children live with you?', o:[[0,'None'],[1,'One'],[2,'Two'],[3,'Three'],[4,'Four or more']]},
   {r:'family', k:'youngest', when:() => A.kids > 0, q:'How old is your youngest?', o:[['u1','Under 1'],['1to3','1 to 3'],['4to11','4 to 11'],['12plus','12 or older']]},
@@ -1072,11 +1081,15 @@ const QS = [
   {r:'utility', k:'loads', q:'How many loads of washing a week?', o:[[2,'1 to 3'],[5,'4 to 6'],[8,'7 to 10'],[12,'More than 10']]},
   {r:'utility', k:'dryMain', q:'How do you dry most of it?', grid:true, o:[['tumble','Tumble dryer','','tumble'],['radiators','On the radiators','','radiator'],['horse','Clothes horse','','horse'],['airer','Heated airer','','airer'],['dehum','Dehumidifier','','dehum'],['outside','Washing line','','sun']]},
   {r:'utility', k:'dryerType', when:() => A.dryMain === 'tumble', q:'What kind of tumble dryer?', h:'A vented one has a hose out of a window or wall. A heat pump one usually says so on the front.', o:[['vented','Vented'],['condenser','Condenser'],['heatpump','Heat pump'],['unsure','Not sure']]},
+  {r:'utility', k:'lineSpace', when:() => A.dryMain === 'tumble' && A.dryerType !== 'heatpump', q:'Have you got somewhere to dry washing outside?', o:[['yes','Yes, a line or rotary'],['could','We could put one up'],['no','No outside space']]},
   {r:'kitchen', k:'oven', q:'What kind of oven do you have?', o:[['electric','Electric'],['gas','Gas'],['none','No oven']]},
   {r:'kitchen', k:'ovenMeals', when:() => A.oven !== 'none', q:'How many evening meals go in the oven?', o:[[2,'1 or 2 a week'],[4,'3 or 4 a week'],[6,'5 or 6 a week'],[7,'Every night']]},
   {r:'living', k:'heatType', q:'How is your home heated?', o:[['combi','Gas combi boiler','No hot water tank'],['system','Gas boiler with a tank'],['oil','Oil boiler','Oil tank outside'],['electric','Electric heaters'],['unsure','Not sure']]},
   {r:'living', k:'oilSpend', when:() => A.heatType === 'oil', q:'Roughly what do you spend on heating oil a year?', o:[[700,'Under £1,000'],[1500,'£1,000 to £2,000'],[2500,'Over £2,000'],[0,'Not sure']]},
   {r:'living', k:'oilClub', when:() => A.heatType === 'oil', q:'Do you buy it through an oil club?', h:'A group of neighbours who order together for a better price.', o:[['no','No'],['yes','Yes, we already do']]},
+  {r:'living', k:'thermo', when:() => ['combi','system','oil'].includes(A.heatType), q:'What is your thermostat usually set to?', o:[[18,'18\u00b0C or lower'],[20,'19 to 20\u00b0C'],[21,'21\u00b0C or higher'],[0,'Not sure']]},
+  {r:'living', k:'flow', when:() => A.heatType === 'combi', q:'Is your boiler\u2019s flow temperature set to 60\u00b0C or lower?', h:'It\u2019s a dial or setting on the boiler itself, not the thermostat on the wall.', o:[['done','Yes, already done'],['no','No, it\u2019s higher'],['unsure','Not sure']]},
+  {r:'living', k:'draughts', when:() => !!A.heatType && A.heatType !== 'none', q:'Can you feel draughts round your doors or windows?', o:[['yes','Yes'],['no','No']]},
   {r:'living', k:'heaterHours', q:'Do you use a plug-in heater in the evenings?', o:[[0,'Never'],[1,'Sometimes','About an hour'],[3,'Most evenings','A few hours']]},
   {r:'living', k:'standby', q:'Do the TV, consoles or chargers stay on standby?', o:[['yes','Yes'],['no','No, we switch them off']]},
   {r:'bath', k:'shower', q:'What kind of shower do you have?', o:[['electric','Electric shower','A box on the wall'],['mixer','Runs off the boiler'],['none','Baths only']]},
@@ -1138,6 +1151,7 @@ function houseSVG(c, nowRoom){
   </svg>`;
 }
 /* ---------- panels under the house ---------- */
+const doneBtn = (x, label) => x.id ? `<button type="button" class="done-btn" data-act="done" data-id="${x.id}">${label}</button>` : '';
 function buyCard(b){
   const hype = b.v === 'great' || b.v === 'good';
   const pbm = Math.max(1, Math.round(b.pb));
@@ -1160,6 +1174,7 @@ function buyCard(b){
     ${!hype && b.s > 0 && b.v !== 'skip' ? `<p class="slowline">Saves <b>${gbp(b.s)}</b> a year, costs about <b>${gbp(b.cost)}</b>, so it takes about <b>${months}</b> to pay for itself.</p>` : ''}
     ${b.v === 'skip' || b.v === 'health' ? `<p class="slowline">Costs about <b>${gbp(b.cost)}</b>.</p>` : ''}
     ${b.v !== 'skip' ? `<a class="shop" href="${amz(b.q)}" target="_blank" rel="sponsored noopener">${hype ? 'Find the best one' : 'See top-rated picks'} <span aria-hidden="true">&nearr;</span></a>` : ''}
+    ${b.v !== 'skip' ? doneBtn(b, 'I already have one') : ''}
   </article>`;
 }
 
@@ -1265,10 +1280,10 @@ function renderQ(){
   </div>`;
 }
 
-const short = t => t.replace('Turn the thermostat down 1°C', 'Thermostat down 1°C').replace('Turn your boiler flow temperature to 60°C', 'Boiler flow to 60°C').replace('Set the hot water dial to about 42°C', 'Hot water to 42°C').replace('Use the washing line on dry days', 'Line-dry on dry days').replace('Switch things off at the wall', 'Off at the wall').replace('Take two minutes off each shower', '2 min shorter showers').replace(/^Swap (\d+) old bulbs? for LEDs$/, 'LED bulbs x$1').replace('Draught-proof doors and windows', 'Draught-proofing').replace('Heated throw instead of the plug-in heater', 'Heated throw').replace('Dehumidifier + clothes horse', 'Dehumidifier drying').replace('Reheat leftovers in the microwave', 'Microwave reheats').replace('Air fryer for weeknight meals', 'Air fryer meals').replace('Slow cooker for one stew a week', 'Slow cooker stew').replace('Switch to a broadband social tariff', 'Social broadband').replace('Wash at 30°C', '30°C washes').replace('Heated airer instead of the dryer', 'Heated airer').replace('Heat pump tumble dryer', 'Heat pump dryer').replace('Use your air fryer for one more oven meal a week', 'Air fryer swap').replace('Move your phones to SIM-only deals', 'SIM-only phones').replace('Re-contract or switch your broadband', 'Broadband new deal').replace(/^Use the (.+) app or card$/, '$1 member prices').replace('Do half your big shop at Aldi or Lidl', 'Half the shop at Aldi').replace('Swap five branded staples for own-label', 'Own-label swaps');
+const short = t => t.replace('Turn the thermostat down 1°C', 'Thermostat down 1°C').replace('Turn your boiler flow temperature to 60°C', 'Boiler flow to 60°C').replace('Set the hot water dial to about 42°C', 'Hot water to 42°C').replace('Use the washing line on dry days', 'Line-dry on dry days').replace('Switch things off at the wall', 'Off at the wall').replace('Take two minutes off each shower', '2 min shorter showers').replace(/^Swap (\d+) old bulbs? for LEDs$/, 'LED bulbs x$1').replace('Draught-proof doors and windows', 'Draught kit (£20)').replace('Heated throw instead of the plug-in heater', 'Heated throw').replace('Dehumidifier + clothes horse', 'Dehumidifier drying').replace('Reheat leftovers in the microwave', 'Microwave reheats').replace('Air fryer for weeknight meals', 'Air fryer meals').replace('Slow cooker for one stew a week', 'Slow cooker stew').replace('Switch to a broadband social tariff', 'Social broadband').replace('Wash at 30°C', '30°C washes').replace('Heated airer instead of the dryer', 'Heated airer').replace('Heat pump tumble dryer', 'Heat pump dryer').replace('Use your air fryer for one more oven meal a week', 'Air fryer swap').replace('Move your phones to SIM-only deals', 'SIM-only phones').replace('Re-contract or switch your broadband', 'Broadband new deal').replace(/^Use the (.+) app or card$/, '$1 member prices').replace('Do half your big shop at Aldi or Lidl', 'Half the shop at Aldi').replace('Swap five branded staples for own-label', 'Own-label swaps');
 function receipt(c, a, animate){
   const lines = [...c.free, ...c.buys.filter(b => b.v === 'great' || b.v === 'good'), ...c.bills.filter(b => b.count), ...c.food].filter(x => x.s >= 1).sort((x, y) => y.s - x.s);
-  const top = lines.slice(0, 7), more = lines.slice(7).reduce((t, x) => t + x.s, 0);
+  const top = lines, more = 0;
   const d = new Date();
   return `<div class="receipt-slot"><div class="receipt ${animate ? 'print' : ''}">
     <div class="rh"><strong>FOUND MONEY</strong><span>${d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})} · per year</span></div>
@@ -1339,7 +1354,7 @@ function renderResults(){
 
   const freeHtml = c.free.length ? `<div class="sec-h"><h2>Free wins</h2><p>Do these this week</p></div><div class="card wins">${c.free.map(f => `<div class="win">
       <h3>${esc(f.t)}</h3><div class="amt">${f.s > 0 ? (f.upTo ? '<small>up to</small>' : '') + gbp(f.s) + '<small>a year</small>' : `<span class="pill free">${f.tag || 'Free'}</span>`}</div>
-      <p>${esc(f.d)}</p>${f.link ? `<a href="${f.link}" target="_blank" rel="noopener">Open the free guide &nearr;</a>` : ''}
+      <p>${esc(f.d)}</p>${f.link ? `<a href="${f.link}" target="_blank" rel="noopener">Open the free guide &nearr;</a>` : ''}${doneBtn(f, 'I already do this')}
     </div>`).join('')}</div>` : '';
 
   const buysHtml = c.buys.length ? `<div class="sec-h"><h2>Would buying it save me money?</h2></div><p class="hint" style="margin:-4px 0 12px">Ranked by how fast each one pays for itself. We tell you when something isn't worth it.</p><div class="stack">${c.buys.map(buyCard).join('')}</div><p class="notice">Prices are typical, not live.</p>` : '';
@@ -1347,13 +1362,13 @@ function renderResults(){
   const billsHtml = c.bills.length ? `<div class="sec-h"><h2>Your bills</h2>${c.billTotal > 0 ? `<p>${gbp(c.billTotal)} a year</p>` : ''}</div><div class="stack">${c.bills.map(b => `<article class="item">
       <span class="pill ${b.count ? 'great' : b.tag === 'Free tip' ? 'free' : 'wait'}">${b.count ? 'Could save' : b.tag === 'Later' ? 'When your contract ends' : b.tag || 'Example'}</span>
       <div class="row"><h3>${esc(b.t)}</h3>${b.s > 0 ? `<div class="amt">${gbp(b.s)}<small>a year</small></div>` : ''}</div>
-      <p>${esc(b.d)}</p>${dealList(b)}${b.link ? `<a href="${b.link}" target="_blank" rel="noopener" style="color:var(--lilac-ink);font-weight:700;font-size:14.5px">${b.linkText || 'Find out more'} &nearr;</a>` : ''}
+      <p>${esc(b.d)}</p>${dealList(b)}${b.link ? `<a href="${b.link}" target="_blank" rel="noopener" style="color:var(--lilac-ink);font-weight:700;font-size:14.5px">${b.linkText || 'Find out more'} &nearr;</a>` : ''}${b.s > 0 ? doneBtn(b, 'Already sorted') : ''}
     </article>`).join('')}</div>` : '';
 
   const foodHtml = c.food.length ? `<div class="sec-h"><h2>Your food shop</h2><p>${gbp(c.foodTotal)} a year</p></div><div class="stack">${c.food.map(f => `<article class="item">
       <span class="pill great">Same food, less money</span>
       <div class="row"><h3>${esc(f.t)}</h3><div class="amt">${gbp(f.s)}<small>a year</small></div></div>
-      <p>${esc(f.d)}</p></article>`).join('')}</div><div style="margin-top:14px">${shopChart()}</div>` : '';
+      <p>${esc(f.d)}</p>${doneBtn(f, 'I already do this')}</article>`).join('')}</div><div style="margin-top:14px">${shopChart()}</div>` : '';
   const bonusLeft = ROOMS.filter(r => r.bonus && !roomDone(r.id));
   const roomsLeft = ROOMS.filter(r => !roomDone(r.id));
   const unlock = roomsLeft.length && roomsLeft.length !== bonusLeft.length ? `<div class="start" style="margin-top:16px"><h3>${roomsLeft.length} room${roomsLeft.length > 1 ? 's' : ''} you haven't checked</h3><p>Tap one to add it to your total.</p>${roomPicker()}</div>` : bonusLeft.length ? `<div class="bonus" style="margin-top:16px">
@@ -1376,6 +1391,7 @@ function renderResults(){
       <rect x="-6" y="-66" width="34" height="14" rx="7" fill="#EF7159" stroke="#1F2B4D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 11 -59)"/></g></g></svg></figure>
       ${receipt(c, A, anim)}
       <a class="btn wa" href="${waLink(shareText(c))}" target="_blank" rel="noopener">${WA_ICON}Send to a friend</a>
+      ${c.hidden.length ? `<p class="hint donehint">Taken off because you already do ${c.hidden.length === 1 ? 'it' : 'them'}: ${c.hidden.map(x => esc(short(x.t))).join(', ')}. <button type="button" class="backlink" data-act="undone">Put back</button></p>` : ''}
     </div>
     ${unlock}
     ${buysHtml}
@@ -1406,7 +1422,7 @@ function renderResults(){
       </details>
       <details><summary>Sources and assumptions</summary><ul>
         <li>Drying costs: Which? tests, October 2026, at 26.32p per kWh. Three big loads a week cost about £135 (vented), £123 (condenser), £51 (heat pump) and £143 (heated airer); small loads on a heated airer about £55. Dehumidifier: Which? Best Buy average 6p an hour, assumed 6 hours a load. A dryer on a small load assumed to use three quarters of the energy.</li>
-        <li>Thermostat 1°C (£105), wash at 30°C (£14), standby (up to £55), draught-proofing (£45), LEDs (£4 to £13 a bulb): Energy Saving Trust. Heating figures are scaled to your energy bill.</li>
+        <li>Thermostat 1°C (£105), wash at 30°C (£14), standby (up to £45, or £55 in Northern Ireland), draught-proofing (£45), LEDs (£4 to £13 a bulb): Energy Saving Trust. Heating figures are scaled to your energy bill.</li>
         <li>Boiler flow temperature (£57) and hot water at 42°C (£26): Nesta.</li>
         <li>Heating oil: turning the thermostat down 1°C saves about 10% (Energy Saving Trust, via Which?). Oil clubs: up to 10% off (Citizens Advice). If you're not sure what you spend, we assume £1,000 a year, about 1,050 litres at the September 2026 average of 95p a litre (Sutherland Tables, via Which?).</li>
         <li>Cooking: oven about 1 kWh a meal, air fryer 0.5, microwave 0.1 (estimates). Stew: 1.94 kWh in the oven, 0.8 in a slow cooker.</li>
@@ -1500,7 +1516,7 @@ async function makeShare(){
   x.font = '500 34px "DM Mono", monospace'; x.fillStyle = '#6C7083'; x.fillText('per year', W / 2, py + 175);
   const lines = [...c.free, ...c.buys.filter(b => b.v === 'great' || b.v === 'good'), ...c.bills.filter(b => b.count), ...c.food].filter(l => l.s >= 1).sort((p, q) => q.s - p.s).slice(0, 8);
   x.textAlign = 'left'; x.font = '500 38px "DM Mono", monospace'; let y = py + 270;
-  const label = t => { t = short(t); return t.length > 26 ? t.slice(0, 25) + '…' : t; };
+  const label = t => { t = short(t); return t.length > 23 ? t.slice(0, 22) + '…' : t; };
   lines.forEach(l => { x.fillStyle = '#22252F'; x.textAlign = 'left'; x.fillText(label(l.t), px + 60, y); x.textAlign = 'right'; x.fillText(gbp(l.s), px + pw - 60, y); y += 78; });
   x.strokeStyle = '#B9BCC9'; x.setLineDash([14, 10]); x.lineWidth = 4; x.beginPath(); x.moveTo(px + 50, py + ph - 330); x.lineTo(px + pw - 50, py + ph - 330); x.stroke();
   x.textAlign = 'left'; x.fillStyle = '#22252F'; x.font = '500 44px "DM Mono", monospace'; x.fillText('TOTAL', px + 60, py + ph - 220);
@@ -1598,6 +1614,8 @@ document.addEventListener('click', e => {
   if (a === 'bonus-go') { A.bonusChosen = 'yes'; lastWin = null; begin(roomDone('bills') ? 'food' : 'bills'); mode = 'all'; }
   if (a === 'results') { A.bonusChosen = 'no'; view = 'results'; lastWin = null; render(); const h = document.getElementById('results-top'); if (h) scrollTo({top:h.getBoundingClientRect().top + scrollY - 8, behavior:'smooth'}); }
   if (a === 'back') { const p = prevQ(qi); lastWin = null; if (p === undefined || (mode === 'room' && QS[p].r !== QS[qi].r)) view = 'idle'; else qi = p; render(); toTool(); }
+  if (a === 'done') { const id = act.dataset.id; keep(() => { A.done = [...new Set([...(A.done || []), id])]; }); save(); return; }
+  if (a === 'undone') { keep(() => { A.done = []; }); save(); return; }
   if (a === 'skipq') { answered.add(QS[qi].k); lastWin = null; advance(); }
   if (a === 'share') makeShare();
   if (a === 'recalc') { budgetOpen = true; keep(() => {}); }
@@ -1617,6 +1635,7 @@ function start(data){
   const saved = (data && data.A) ? data : load();
   A = Object.assign(JSON.parse(JSON.stringify(START)), (saved && saved.A) || {});
   (saved && saved.ans || []).forEach(k => answered.add(k));
+  ['thermo', 'flow', 'draughts', 'lineSpace', 'aldiNear'].forEach(k => { if (!answered.has(k)) A[k] = START[k]; });
   view = (saved && saved.view) || 'idle'; qi = (saved && typeof saved.qi === 'number') ? saved.qi : 0;
   mode = (saved && saved.mode) || 'all'; rv = (saved && saved.rv) || null;
   if (view === 'room' && !ROOMS.find(r => r.id === rv)) view = 'idle';
