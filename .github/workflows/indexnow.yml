@@ -1,20 +1,56 @@
 # Goes in the LIVE repo (backofthesofa-site) at .github/workflows/indexnow.yml.
-# After every push it tells Bing (and the other IndexNow engines) which pages exist, so new and changed
-# pages get picked up quickly. Bing's index feeds ChatGPT search and Copilot. Free, no account needed.
+# After GitHub Pages finishes deploying, tell Bing (and the other IndexNow engines) which pages exist,
+# so new and changed pages get picked up quickly. Bing's index feeds ChatGPT search and Copilot.
+# Free, no account needed.
 name: IndexNow
 on:
-  push:
-    branches: [main]
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
   workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+  deployments: read
 jobs:
   ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Wait until GitHub Pages is serving this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          echo "Waiting for GitHub Pages to publish $TARGET_SHA"
+          for i in $(seq 1 40); do
+            PAGES_STATUS=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .status || true)
+            DEPLOY_SHA=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=5" --jq '.[0].sha' || true)
+            LIVE_CODE=$(curl -sS -o /dev/null -w "%{http_code}" "https://backofthesofa.uk/?cb=${TARGET_SHA}" || true)
+            echo "Attempt $i: pages_status=${PAGES_STATUS:-unknown} deploy_sha=${DEPLOY_SHA:-unknown} live_http=${LIVE_CODE:-none}"
+            if [ "$PAGES_STATUS" = "built" ] && [ "$DEPLOY_SHA" = "$TARGET_SHA" ] && [ "$LIVE_CODE" = "200" ]; then
+              echo "GitHub Pages is serving $TARGET_SHA"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Timed out waiting for GitHub Pages to publish $TARGET_SHA"
+          exit 1
       - name: Send the sitemap URLs to IndexNow
         run: |
           KEY=88680239f6f54acad7a20c5f7e472823
           URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#<loc>\(.*\)</loc>#"\1"#' | paste -sd, -)
           BODY="{\"host\":\"backofthesofa.uk\",\"key\":\"$KEY\",\"keyLocation\":\"https://backofthesofa.uk/$KEY.txt\",\"urlList\":[$URLS]}"
           echo "$BODY" | head -c 400; echo
-          curl -sS -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data "$BODY"
+          RESP=$(curl -sS -w "\n%{http_code}" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data "$BODY")
+          CODE=$(printf '%s' "$RESP" | tail -n1)
+          BODY_OUT=$(printf '%s' "$RESP" | sed '$d')
+          echo "IndexNow response body: $BODY_OUT"
+          echo "IndexNow HTTP status: $CODE"
+          if [ "$CODE" != "200" ] && [ "$CODE" != "202" ]; then
+            echo "IndexNow request failed with HTTP $CODE"
+            exit 1
+          fi
