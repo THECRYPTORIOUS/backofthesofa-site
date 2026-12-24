@@ -2282,7 +2282,8 @@ function renderPlan(){
     <div class="tabpane${PTAB === 'list' ? ' hidden' : ''}" data-pane="din">
     <div class="sec-h"><h2>Your dinners</h2><p>For ${people()} ${people() === 1 ? 'person' : 'people'}</p></div>
     <div class="stack">${days}</div>
-    <div class="pl-act" style="margin-top:14px">${canReplace ? `<button class="btn primary small" data-act="rest">Replace the other meals</button>` : ''}<button class="btn ${canReplace ? 'ghost' : 'primary'} small" data-act="new">Give me a different week</button><button class="btn ghost small" data-act="edit">Change details</button></div>
+    ${canReplace ? `<button class="btn primary small" data-act="rest" style="width:100%;margin-top:14px">Replace the other meals</button>` : ''}
+    <div class="pl-act" style="margin-top:${canReplace ? '10' : '14'}px"><button class="btn ${canReplace ? 'ghost' : 'primary'} small" data-act="new">Give me a different week</button><button class="btn ghost small" data-act="edit">Change details</button></div>
     <button type="button" class="btn ghost small golist" data-tab="list" style="width:100%;margin-top:10px">See the shopping list</button>
     ${kitCards(PL.days)}
     <div class="share-wrap"><div class="sec-h"><h2>Steal my plan</h2></div>
