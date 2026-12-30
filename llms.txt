@@ -6,7 +6,7 @@
 
 - [Home](https://backofthesofa.uk/): Free money check for bills, savings and help you may be owed.
 - [Meal planner](https://backofthesofa.uk/meals.html): Plan seven family dinners to a weekly food budget, with a supermarket-priced shopping list.
-- [Meal plans](https://backofthesofa.uk/meal-plans/): Ready-made weekly meal plans with recipes and priced shopping lists.
+- [Meal plans](https://backofthesofa.uk/meal-plans/): Cheap weekly meal plans and cheap meal plans with recipes and priced shopping lists.
 
 ## Meal plans
 
@@ -25,8 +25,9 @@
 ## Bills and costs
 
 - [January energy price cap](https://backofthesofa.uk/energy-price-cap/): What changes on 1 January 2027 and how to prepare for higher energy bills.
-- [Food shop cost](https://backofthesofa.uk/food-shop-cost/): How much a weekly food shop costs for a family of 4, from £49.81 at Aldi.
-- [Cooking costs](https://backofthesofa.uk/cooking-costs/): Whether an air fryer is cheaper than the oven, plus slow cooker and microwave costs.
+- [Food shop cost](https://backofthesofa.uk/food-shop-cost/): Average weekly food shop for a family of 4 UK is £98.30 (ONS Family Spending). A budget week of meals is £49.81 at Aldi.
+- [Cooking costs](https://backofthesofa.uk/cooking-costs/): What dinner costs to cook in an oven, air fryer, slow cooker or microwave at 32.69p per kWh.
+- [Air fryer vs oven](https://backofthesofa.uk/air-fryer-vs-oven/): Is it cheaper to cook in an air fryer? UK cost per meal at 32.69p per kWh, with the working shown.
 - [SIM deals](https://backofthesofa.uk/sim-deals/): Cheapest SIM-only deals that keep your current signal.
 - [Free trials](https://backofthesofa.uk/free-trials/): Amazon Prime free trial and other family trials worth having, and how to cancel in time.
 - [Habit cost](https://backofthesofa.uk/habit-cost/): Calculator for what coffees, meal deals and takeaways cost in a year.
