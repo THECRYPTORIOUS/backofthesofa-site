@@ -5,7 +5,7 @@
 ## Start here
 
 - [Home](https://backofthesofa.uk/): Free money check for bills, savings and help you may be owed.
-- [Meal planner](https://backofthesofa.uk/meals.html): Plan seven family dinners to a weekly food budget, with a supermarket-priced shopping list.
+- [Meal planner](https://backofthesofa.uk/meals.html): Free weekly meal planner. Plan seven family dinners to a weekly food budget, with a supermarket-priced shopping list.
 - [Meal plans](https://backofthesofa.uk/meal-plans/): Cheap weekly meal plans and cheap meal plans with recipes and priced shopping lists.
 
 ## Meal plans
@@ -24,9 +24,9 @@
 
 ## Bills and costs
 
-- [January energy price cap](https://backofthesofa.uk/energy-price-cap/): What changes on 1 January 2027 and how to prepare for higher energy bills.
-- [Food shop cost](https://backofthesofa.uk/food-shop-cost/): Average weekly food shop for a family of 4 UK is £98.30 (ONS Family Spending). A budget week of meals is £49.81 at Aldi.
-- [Cooking costs](https://backofthesofa.uk/cooking-costs/): Whether an air fryer is cheaper than the oven, plus slow cooker and microwave costs at 26.32p per kWh.
+- [January energy price cap](https://backofthesofa.uk/energy-price-cap/): The Ofgem price cap from 1 January 2027, now in force. Typical bill £2,166 a year, electricity 32.69p per kWh.
+- [Food shop cost](https://backofthesofa.uk/food-shop-cost/): Average UK weekly food shop by household size. ONS Family Spending: 1 adult £40.30, 2 adults £73.20, family of 4 £98.30.
+- [Cooking costs](https://backofthesofa.uk/cooking-costs/): Cost of cooking with each appliance at 32.69p per kWh: microwave, air fryer, oven and slow cooker.
 - [Air fryer vs oven](https://backofthesofa.uk/air-fryer-vs-oven/): Is it cheaper to cook in an air fryer? UK cost per meal at 32.69p per kWh, with the working shown.
 - [SIM deals](https://backofthesofa.uk/sim-deals/): Cheapest SIM-only deals that keep your current signal.
 - [Free trials](https://backofthesofa.uk/free-trials/): Amazon Prime free trial and other family trials worth having, and how to cancel in time.
