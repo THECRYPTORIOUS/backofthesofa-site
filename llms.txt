@@ -33,7 +33,7 @@
 - [Habit cost](https://backofthesofa.uk/habit-cost/): Calculator for what coffees, meal deals and takeaways cost in a year.
 - [High protein](https://backofthesofa.uk/high-protein/): Calorie and protein calculator, plus cheap Aldi protein foods.
 - [Christmas budget planner](https://backofthesofa.uk/christmas/): Set a Christmas budget per person and track spending.
-- [January sales checks](https://backofthesofa.uk/black-friday/): Five checks for the January sales, after Black Friday.
+- [January sales checks](https://backofthesofa.uk/black-friday/): Five checks for the January sales. Electricity is 32.69p per kWh under the January 2027 cap.
 
 ## Optional
 
